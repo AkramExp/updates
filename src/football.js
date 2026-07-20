@@ -16,6 +16,7 @@ export function createFootballClient({ apiKey, fetchFn, now }) {
     return {
       id: row.fixture.id,
       leagueName: row.league.name,
+      round: row.league.round, // e.g. "Final", "Semi-finals", "Regular Season - 5"
       home: row.teams.home.name,
       away: row.teams.away.name,
       kickoff: DateTime.fromISO(row.fixture.date, { setZone: true }).setZone(config.TIMEZONE),

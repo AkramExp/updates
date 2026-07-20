@@ -14,7 +14,7 @@ test('getTodaysFixtures maps API rows and keeps only configured leagues', async 
     response: [
       {
         fixture: { id: 101, date: '2026-07-20T19:30:00+05:30', status: { short: 'NS' } },
-        league: { id: 39, name: 'Premier League' },
+        league: { id: 39, name: 'Premier League', round: 'Regular Season - 5' },
         teams: { home: { name: 'Arsenal' }, away: { name: 'Chelsea' } },
         goals: { home: null, away: null },
       },
@@ -32,6 +32,7 @@ test('getTodaysFixtures maps API rows and keeps only configured leagues', async 
   assert.equal(fixtures.length, 1);
   assert.equal(fixtures[0].id, 101);
   assert.equal(fixtures[0].leagueName, 'Premier League');
+  assert.equal(fixtures[0].round, 'Regular Season - 5');
   assert.equal(fixtures[0].home, 'Arsenal');
   assert.equal(fixtures[0].kickoff.zoneName, 'Asia/Kolkata');
   assert.equal(fixtures[0].kickoff.toFormat('h:mm a'), '7:30 PM');
