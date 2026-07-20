@@ -5,17 +5,33 @@ for 9 football competitions, all in IST, to your own "Message Yourself" chat.
 
 ## Prerequisites
 
-- Node.js 18+
+- Node.js 20.18+ (the `start` script uses the built-in `--env-file-if-exists` flag)
 - A free API-Football key from https://www.api-sports.io/ (dashboard → your key)
 - A phone with WhatsApp (to link the session once)
 
 ## Setup
+
+Provide your API key one of two ways:
+
+**A `.env` file (recommended):** copy the template and fill in your key.
+
+```bash
+npm install
+cp .env.example .env      # then edit .env and paste your key
+npm start
+```
+
+**Or an environment variable:**
 
 ```bash
 npm install
 export API_FOOTBALL_KEY=your_key_here
 npm start
 ```
+
+`npm start` auto-loads `.env` if present (via Node's `--env-file-if-exists`),
+and an exported variable also works — whichever you prefer. `.env` is
+git-ignored, so your key is never committed.
 
 On first run a QR code prints in the terminal. Open WhatsApp →
 **Settings → Linked Devices → Link a Device** and scan it. The session is saved
