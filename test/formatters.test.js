@@ -28,10 +28,12 @@ test('formatReminder shows 30-min warning with kickoff time', () => {
   const out = formatReminder(fixture);
   assert.match(out, /Arsenal vs Chelsea/);
   assert.match(out, /7:30 PM/);
+  assert.match(out, /30 min/i);
 });
 
 test('formatFinalScore shows the final result', () => {
   const score = { finished: true, home: 'Arsenal', away: 'Chelsea', homeGoals: 2, awayGoals: 1 };
   const out = formatFinalScore(fixture, score);
   assert.match(out, /Arsenal 2 - 1 Chelsea/);
+  assert.match(out, /Full time/i);
 });
