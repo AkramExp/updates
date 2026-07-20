@@ -25,12 +25,12 @@ export function createWhatsApp() {
 
   function start() {
     return new Promise((resolve, reject) => {
-      client.on('ready', () => {
+      client.once('ready', () => {
         selfId = client.info.wid._serialized; // own number -> "Message Yourself" chat
         console.log('WhatsApp client ready.');
         resolve();
       });
-      client.on('auth_failure', (msg) => reject(new Error(`Auth failure: ${msg}`)));
+      client.once('auth_failure', (msg) => reject(new Error(`Auth failure: ${msg}`)));
       client.initialize();
     });
   }

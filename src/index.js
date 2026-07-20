@@ -52,7 +52,8 @@ async function main() {
     { timezone: config.TIMEZONE },
   );
 
-  console.log(`Bot running. Daily digest at ${config.DIGEST_HOUR}:00 ${config.TIMEZONE}.`);
+  const digestTime = `${config.DIGEST_HOUR}:${String(config.DIGEST_MINUTE).padStart(2, '0')}`;
+  console.log(`Bot running. Daily digest at ${digestTime} ${config.TIMEZONE}.`);
 }
 
 main().catch((err) => {
