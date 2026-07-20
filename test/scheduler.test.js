@@ -69,5 +69,33 @@ test('score job retries when match not finished, up to the cap', async () => {
   const before = jobs.length;
   await scoreJob.fn();
   assert.equal(jobs.length, before + 1); // one retry queued
-  assert.ok(!messages.some((m) => /Full time/.test(m))); // no score sent yet
+  assert.equal(messages.length, 1); // only the digest — no score sent yet
+});
+
+test('score job stops after the cap of MAX_SCORE_RETRIES total attempts', async () => {
+  const score = { finished: false, home: 'Arsenal', away: 'Chelsea', homeGoals: 1, awayGoals: 1 };
+  const { deps, jobs, messages } = harness({ fixtures: [fixture], score });
+  await createScheduler(deps).runDailyCycle();
+
+  // Fire the initial score check, then keep firing each newly-queued retry
+  // until firing one produces no further job (the cap is reached).
+  let attempts = 0;
+  let job = jobs.find((j) => j.at.toFormat('HH:mm') === '21:30');
+  for (let round = 0; round < 10 && job; round++) {
+    const before = jobs.length;
+    await job.fn();
+    attempts += 1;
+    job = jobs.length > before ? jobs[jobs.length - 1] : null; // new retry, or stop
+  }
+
+  assert.equal(attempts, 3); // initial + 2 retries = MAX_SCORE_RETRIES total
+  assert.equal(messages.length, 1); // never finished -> only the digest, no final score
+});
+
+test('runDailyCycle on a no-fixtures day still sends a digest and schedules nothing', async () => {
+  const { deps, messages, jobs } = harness({ fixtures: [] });
+  await createScheduler(deps).runDailyCycle();
+  assert.equal(messages.length, 1);
+  assert.match(messages[0], /No matches/i);
+  assert.equal(jobs.length, 0);
 });
