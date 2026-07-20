@@ -18,7 +18,7 @@ export function createFootballClient({ apiKey, fetchFn, now }) {
       leagueName: row.league.name,
       home: row.teams.home.name,
       away: row.teams.away.name,
-      kickoff: DateTime.fromISO(row.fixture.date).setZone(config.TIMEZONE),
+      kickoff: DateTime.fromISO(row.fixture.date, { setZone: true }).setZone(config.TIMEZONE),
     };
   }
 

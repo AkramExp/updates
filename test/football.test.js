@@ -71,3 +71,11 @@ test('getFinalScore reports not-finished matches', async () => {
   const score = await client.getFinalScore(101);
   assert.equal(score.finished, false);
 });
+
+test('getFinalScore returns a safe empty result when the fixture is absent', async () => {
+  const client = createFootballClient({ apiKey: 'k', fetchFn: fakeFetch({ response: [] }), now: fixedNow });
+  const score = await client.getFinalScore(999);
+  assert.equal(score.finished, false);
+  assert.equal(score.home, '');
+  assert.equal(score.homeGoals, null);
+});
